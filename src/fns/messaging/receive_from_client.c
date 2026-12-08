@@ -19,7 +19,7 @@ static int dispatch_to_handlers(int cfd, const char *request, char *buffer) {
     return handle_all(cfd);
   } else if (strcmp(request, "send") == 0) {
     return handle_send(cfd, buffer); }
-  fprintf(stderr, "Incorrect request format on socket %d!\n", cfd);
+  fprintf(stderr, "Incorrect request format on socket %d: %s\n", cfd, request);
   return EXIT_FAILURE;
 }
 
@@ -38,8 +38,16 @@ int receive_from_client(int *cfd) {
     return EXIT_FAILURE;
   }
 
+  if (strlen(buffer) != 4) {
+    fprintf(stderr, "Empty request, terminating...");
+    pthread_mutex_unlock(&lock_global);
+    fprintf(stderr, "unlocks\n");
+    return EXIT_FAILURE;
+  }
+
   // fprintf(stderr, "buffer: %s\n", buffer);
   long length = strtol(buffer, NULL, 10);
+  // memset(buffer, 0, MAXMSGLEN);
   if (length <= 0 || length > MAXMSGLEN) {
     if (length <= 0) {
       perror("length @1 receive_from_client");
@@ -71,8 +79,10 @@ int receive_from_client(int *cfd) {
   memcpy(lenstr, buffer_position, 4 * sizeof(char));
   length = strtol(lenstr, NULL, 10);
   buffer_position += 4;
+  fprintf(stderr, "length of request: %ld\n", length);
 
   memcpy(req, buffer_position, length);
+  fprintf(stderr, "rfc -> bp: %s\n", buffer_position);
   fprintf(stderr, "rfc -> bp+l: %s\n", buffer_position + length);
 
   return dispatch_to_handlers(*cfd, req, buffer_position + length);

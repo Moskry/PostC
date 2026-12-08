@@ -50,7 +50,8 @@ int main(void) {
   printf("received: %s\n", spot);
   char format[512] = {0};
   int lengtha = length + 16 + 5;
-  sprintf(format, "%04d0004send%s%04d%s", lengtha, spot, 4,
+  // What a mess
+  sprintf(format, "%04d0004send%04d%s%04d%s", lengtha, spot, 4,
           "hello");
   send(sfd, format, strlen(format), MSG_NOSIGNAL);
   printf("sent: format: %s\n", format);

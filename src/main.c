@@ -95,6 +95,10 @@ int main(int argc, char *argv[]) {
           }
         }
       } else {
+
+        static int pass = 1;
+        fprintf(stderr, "pass %d\n", pass++);
+
         push_task((task)receive_from_client);
         push_arg(events[i].data.fd);
         pthread_cond_signal(&data_funcs_condition);

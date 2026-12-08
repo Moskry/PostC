@@ -72,7 +72,7 @@ int handle_send(int cfd, char *buffer) {
 
   fprintf(stderr, "fd: %d - cfd: %d\n", subscribers[0].fd, cfd);
   fprintf(stderr, "service: %s - from: %s\n", subscribers[0].defname, name_to);
-  fprintf(stderr, "count: %d", (int)count);
+  fprintf(stderr, "count: %d\n", (int)count);
 
   char *name_from = NULL;
 
