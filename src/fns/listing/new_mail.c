@@ -22,7 +22,7 @@ static int clone(char **dest, const char *src) {
 Mail *new_mail(const char *from, const char *to, const char *payload) {
   Mail *new = NULL;
   for (char cnt = 0; cnt < 5; cnt++) {
-    Mail *new = malloc(sizeof(Mail));
+    new = malloc(sizeof(Mail));
     if (new != NULL)
       break;
   }

@@ -28,7 +28,7 @@ int handle_all(int cfd) {
       break;
     }
   }
-
+  fprintf(stderr, "Name: %s\n", name);
   int count_found = 0;
 
   pthread_mutex_lock(&lock_global);
@@ -84,7 +84,7 @@ int handle_all(int cfd) {
   pthread_mutex_unlock(&lock_global);
   if (count_found == 0)
     return 404;
-
+  fprintf(stderr, "found messages: %d", count_found);
   for (int i = 0; i < count_found; i++) {
     send_to_client(cfd, found[i], sizeof(Mail), MAIL);
     free_mail(found[i]);

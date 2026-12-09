@@ -1,5 +1,7 @@
 #include "messaging.h"
+#include <asm-generic/errno.h>
 #include <errno.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
 
@@ -13,9 +15,12 @@ int read_from(int cfd, char *buffer, size_t n) {
       num_red += (size_t)r;
     else if (r == 0)
       return 2; // EOF
-    else if (errno != EINTR)
-      return EXIT_FAILURE; // read error
+    else if (errno == EAGAIN || errno == EWOULDBLOCK)
+      return EXIT_SUCCESS;
+    else if (errno == EINTR)
+      continue;
+    else
+      return EXIT_FAILURE;
   }
-
   return EXIT_SUCCESS;
 }

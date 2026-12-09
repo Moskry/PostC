@@ -42,6 +42,7 @@ int main(void) {
 
   char buffer[1024] = {0};
 
+  printf("Read starts\n");
   read(sfd, buffer, 4);
   int length = strtol(buffer, NULL, 10);
   char *spot = buffer + 4;
@@ -51,14 +52,15 @@ int main(void) {
   char format[512] = {0};
   int lengtha = length + 16 + 5;
   // What a mess
-  sprintf(format, "%04d0004send%04d%s%04d%s", lengtha, spot, 4,
+  sprintf(format, "%04d0004send%s%04d%s", lengtha, spot, 4,
           "hello");
   send(sfd, format, strlen(format), MSG_NOSIGNAL);
   printf("sent: format: %s\n", format);
 
   char received[512] = {0};
-
+  sleep(5);
   send(sfd, "00070003all", strlen("00070003all"), MSG_NOSIGNAL);
+  printf("Sent 00070003all\n");
   read(sfd, received, sizeof(received));
   printf("received: %s\n", received);
   exit(EXIT_SUCCESS);

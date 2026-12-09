@@ -2,6 +2,9 @@
 #include "connections.h"
 #include "locker.h"
 #include "messaging.h"
+#include <asm-generic/errno-base.h>
+#include <asm-generic/errno.h>
+#include <errno.h>
 #include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -47,8 +50,10 @@ int receive_from_client(int *cfd) {
 
   // fprintf(stderr, "buffer: %s\n", buffer);
   long length = strtol(buffer, NULL, 10);
+  fprintf(stderr, "length: %ld\n", length);
   // memset(buffer, 0, MAXMSGLEN);
   if (length <= 0 || length > MAXMSGLEN) {
+    fprintf(stderr, "Length: %ld", length);
     if (length <= 0) {
       perror("length @1 receive_from_client");
       pthread_mutex_unlock(&lock_global);
@@ -58,15 +63,15 @@ int receive_from_client(int *cfd) {
     for (; length > MAXMSGLEN; length -= MAXMSGLEN)
       read_from(*cfd, buffer, MAXMSGLEN);
     read_from(*cfd, buffer, length);
-    fprintf(stderr, "unlocks\n");
     pthread_mutex_unlock(&lock_global);
     fprintf(stderr, "unlocks\n");
     perror("length @2 receive_from_client");
   }
   char *buffer_position = &buffer[4];
-
+  fprintf(stderr, "before reading @2");
   if (read_from(*cfd, buffer_position, length) != EXIT_SUCCESS) {
     perror("read_from @2 receive_from_client");
+    fprintf(stderr, "errno: %d", errno);
     pthread_mutex_unlock(&lock_global);
     fprintf(stderr, "unlocks\n");
     return EXIT_FAILURE;
@@ -85,5 +90,6 @@ int receive_from_client(int *cfd) {
   fprintf(stderr, "rfc -> bp: %s\n", buffer_position);
   fprintf(stderr, "rfc -> bp+l: %s\n", buffer_position + length);
 
+  fflush(stderr);
   return dispatch_to_handlers(*cfd, req, buffer_position + length);
 }
