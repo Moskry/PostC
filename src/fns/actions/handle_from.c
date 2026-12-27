@@ -22,7 +22,7 @@ int handle_from(int cfd, char *buffer) {
   char *fromstr = calloc(length + 1, sizeof(char));
   memcpy(fromstr, buffer, length);
 
-  Mail **found = NULL;
+  Mail *found = NULL;
   int found_count = 0;
   pthread_mutex_lock(&lock_global);
   for (MailingList *item = mailingList; item != NULL; item = item->front) {
@@ -32,16 +32,16 @@ int handle_from(int cfd, char *buffer) {
 
     void *temp = NULL;
     for (char cnt = 0; cnt < 5; cnt++) {
-      temp = realloc(found, sizeof(Mail *) * found_count);
+      temp = realloc(found, sizeof(Mail) * found_count);
       if (temp != NULL)
         break;
     }
     if (temp == NULL) {
       perror("realloc @ handle_from");
       for (int i = 0; i < found_count - 1; i++) {
-        if (new_list_item(found[i]) == EXIT_FAILURE) {
+        if (new_list_item(&found[i]) == EXIT_FAILURE) {
           perror("new_list_item @ handle_from");
-          free_mail(found[i]);
+          free_mail(&found[i]);
         }
       }
       free(found);
@@ -49,13 +49,16 @@ int handle_from(int cfd, char *buffer) {
       return EXIT_FAILURE;
     }
 
+    pthread_mutex_unlock(&lock_global);
     int status = pop_item(&found[found_count - 1], item->mail->id);
+    pthread_mutex_lock(&lock_global);
+
     if (status == EXIT_FAILURE) {
       perror("pop_item @ handle_from");
       for (int i = 0; i < found_count - 1; i++) {
-        if (new_list_item(found[i]) == EXIT_FAILURE) {
+        if (new_list_item(&found[i]) == EXIT_FAILURE) {
           perror("new_list_item @ handle_from");
-          free_mail(found[i]);
+          free_mail(&found[i]);
         }
       }
       free(found);
@@ -68,8 +71,8 @@ int handle_from(int cfd, char *buffer) {
     return 404;
 
   for (int i = 0; i < found_count; i++) {
-    send_to_client(cfd, found[i], sizeof(Mail), MAIL);
-    free_mail(found[i]);
+    send_to_client(cfd, &found[i], sizeof(Mail), MAIL);
+    free_mail(&found[i]);
   }
   free(found);
 

@@ -9,7 +9,7 @@
 #include <string.h>
 
 int handle_all(int cfd) {
-  Mail **found = NULL;
+  Mail *found = NULL;
   char *name = NULL;
   pthread_mutex_lock(&lock_global);
   for (size_t i = 0; i < count; i++) {
@@ -34,12 +34,18 @@ int handle_all(int cfd) {
   pthread_mutex_lock(&lock_global);
 
   for (MailingList *item = mailingList; item != NULL; item = item->front) {
+    // WATCH HERE
+
+    // HERE
+    if (item == NULL) fprintf(stderr, "item is NULL\n");
+    fprintf(stderr, "item address: %p\n", item);
 
     if (strcmp(item->mail->to, name) == 0) {
+      fprintf(stderr, "Found\n");
       count_found++;
       void *temp = NULL;
       for (char cnt = 0; cnt < 5; cnt++) {
-        temp = realloc(found, count_found * sizeof(Mail *));
+        temp = realloc(found, count_found * sizeof(Mail));
         if (temp != NULL)
           break;
       }
@@ -48,9 +54,9 @@ int handle_all(int cfd) {
         free(name);
         if (count_found != 1) {
           for (int i = 0; i < count_found - 1; i++) {
-            if (new_list_item(found[i]) == EXIT_FAILURE) {
+            if (new_list_item(&found[i]) == EXIT_FAILURE) {
               perror("new_list_item @ handle_all");
-              free_mail(found[i]);
+              free_mail(found);
             }
           }
           free(found);
@@ -63,15 +69,21 @@ int handle_all(int cfd) {
         return EXIT_FAILURE;
       }
       found = temp;
+      pthread_mutex_unlock(&lock_global);
       int status = pop_item(&found[count_found - 1], item->mail->id);
+      //././././../
+      fprintf(stderr, "Payload: %s\n", found->payload);
+      fprintf(stderr, "From: %s\n", found->from);
+      //././././../
+      pthread_mutex_lock(&lock_global);
 
       if (status == EXIT_FAILURE) {
         perror("pop_item @ handle_all");
         free(name);
         for (int i = 0; i < count_found; i++) {
-          if (new_list_item(found[i]) == EXIT_FAILURE) {
+          if (new_list_item(&found[i]) == EXIT_FAILURE) {
             perror("new_list_item @ handle_all");
-            free_mail(found[i]);
+            free_mail(&found[i]);
           }
         }
         free(found);
@@ -80,14 +92,14 @@ int handle_all(int cfd) {
       }
     }
   }
-
+  fprintf(stderr, "Passed through the queues");
   pthread_mutex_unlock(&lock_global);
   if (count_found == 0)
     return 404;
   fprintf(stderr, "found messages: %d", count_found);
   for (int i = 0; i < count_found; i++) {
-    send_to_client(cfd, found[i], sizeof(Mail), MAIL);
-    free_mail(found[i]);
+    send_to_client(cfd, &found[i], sizeof(Mail), MAIL);
+    free_mail(&found[i]);
   }
   free(name);
   free(found);

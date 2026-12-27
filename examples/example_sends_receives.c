@@ -12,8 +12,7 @@ int main(void) {
   int sfd, j, status;
   size_t len;
   ssize_t numRead;
-
-  struct addrinfo hints;
+struct addrinfo hints;
   struct addrinfo *result, *rp;
 
   memset(&hints, 0, sizeof(struct addrinfo));
