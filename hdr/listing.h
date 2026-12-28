@@ -26,7 +26,7 @@ int new_list_item_clone(Mail *mail);
 int new_list_item(Mail *mail);
 
 /* Pull an item from the list, put it in the first parameter reference and handle the rest */
-int pop_item(Mail *mail, int id);
+int pop_item(Mail **mail, int id);
 
 /* Free the mailing list object */
 int free_mailing_list(void);

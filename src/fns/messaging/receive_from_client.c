@@ -21,7 +21,8 @@ static int dispatch_to_handlers(int cfd, const char *request, char *buffer) {
   } else if (strcmp(request, "all") == 0) {
     return handle_all(cfd);
   } else if (strcmp(request, "send") == 0) {
-    return handle_send(cfd, buffer); }
+    return handle_send(cfd, buffer);
+  }
   fprintf(stderr, "Incorrect request format on socket %d: %s\n", cfd, request);
   return EXIT_FAILURE;
 }
@@ -33,12 +34,20 @@ int receive_from_client(int *cfd) {
   pthread_mutex_lock(&lock_global);
 
   fprintf(stderr, "locks\n");
+  int status = read_from(*cfd, buffer, 4);
 
-  if (read_from(*cfd, buffer, 4) == EXIT_FAILURE) {
+  if (status == EXIT_FAILURE) {
     perror("read_from @1 receive_from_client");
     pthread_mutex_unlock(&lock_global);
     fprintf(stderr, "unlocks\n");
     return EXIT_FAILURE;
+  }
+  // NOT AN ERROR
+  if (status == 404) {
+    pthread_mutex_unlock(&lock_global);
+    fprintf(stderr, "Severed connection, unsubscribing...");
+    handle_unsubscribe(*cfd);
+    return EXIT_SUCCESS;
   }
 
   if (strlen(buffer) != 4) {
@@ -78,7 +87,7 @@ int receive_from_client(int *cfd) {
   }
   // fprintf(stderr, "buffer: %s\n", buffer_position);
   pthread_mutex_unlock(&lock_global);
-    fprintf(stderr, "unlocks\n");
+  fprintf(stderr, "unlocks\n");
 
   char lenstr[5] = {0};
   memcpy(lenstr, buffer_position, 4 * sizeof(char));

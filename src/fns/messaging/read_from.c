@@ -14,7 +14,7 @@ int read_from(int cfd, char *buffer, size_t n) {
     if (r > 0)
       num_red += (size_t)r;
     else if (r == 0)
-      return 2; // EOF
+      return 404; // EOF
     else if (errno == EAGAIN || errno == EWOULDBLOCK)
       return EXIT_SUCCESS;
     else if (errno == EINTR)

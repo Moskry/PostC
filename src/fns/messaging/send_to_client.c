@@ -19,7 +19,7 @@ int send_to_client(int cfd, void *data, size_t n, MessageType type) {
     payload =
         calloc(strlen(mail->from) + strlen(mail->payload) + 32, sizeof(char));
     sprintf(payload, RESPONSE,
-            (int)strlen(mail->from) + (int)strlen(mail->payload) + 24,
+            (int)strlen(mail->from) + (int)strlen(mail->payload) + 28,
             (int)strlen(mail->from), mail->from, (int)strlen(mail->payload),
             mail->payload);
     fprintf(stderr, "payload: %s\n", payload);
@@ -40,5 +40,6 @@ int send_to_client(int cfd, void *data, size_t n, MessageType type) {
     perror("Entered default state on send to client. Shouldn't happen");
     return EXIT_FAILURE;
   }
+  fprintf(stderr, "It reached the end\n");
   return EXIT_SUCCESS;
 }

@@ -57,10 +57,12 @@ struct addrinfo hints;
   printf("sent: format: %s\n", format);
 
   char received[512] = {0};
-  sleep(5);
+  sleep(1);
   send(sfd, "00070003all", strlen("00070003all"), MSG_NOSIGNAL);
   printf("Sent 00070003all\n");
   read(sfd, received, sizeof(received));
   printf("received: %s\n", received);
+
+  sleep(2);
   exit(EXIT_SUCCESS);
 }
