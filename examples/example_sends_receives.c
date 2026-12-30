@@ -51,23 +51,32 @@ struct addrinfo hints;
   char format[512] = {0};
   int lengtha = length + 16 + 5;
   // What a mess
-  sprintf(format, "%04d0004send%s%04d%s", lengtha, spot, 4,
+  sprintf(format, "%04d0004send%s%04d%s", lengtha, spot, 5,
           "hello");
+  char received[512] = {0};
   send(sfd, format, strlen(format), MSG_NOSIGNAL);
   printf("sent: format: %s\n", format);
-
-  char received[512] = {0};
-  sleep(1);
-  send(sfd, "00070003all", strlen("00070003all"), MSG_NOSIGNAL);
-  printf("Sent 00070003all\n");
   read(sfd, received, sizeof(received));
   printf("received: %s\n", received);
-  sleep(1);
+  memset(received, 0, sizeof(received));
+
+  // sleep(1);
+  send(sfd, "00070003all", strlen("00070003all"), MSG_NOSIGNAL);
+  printf("Sent 00070003all\n");
+
+  read(sfd, received, sizeof(received));
+  printf("received: %s\n", received);
+  memset(received, 0, sizeof(received));
+  // sleep(1);
 
   send(sfd, format, strlen(format), MSG_NOSIGNAL);
   printf("sent: format: %s\n", format);
+
+  read(sfd, received, sizeof(received));
+  printf("received: %s\n", received);
+
   memset(received, 0, sizeof(received));
-  sleep(1);
+  // sleep(1);
 
   // request
   sprintf(format, "%04d0004from%s", (int)strlen(spot) + 12, spot);

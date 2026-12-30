@@ -29,6 +29,7 @@ int send_to_client(int cfd, void *data, size_t n, MessageType type) {
 
   case ACKNOWLEDGEMENT:
     mail = data;
+    fprintf(stderr, "%s", mail->payload);
     payload =
         calloc(strlen(mail->to) + strlen(mail->payload) + 32, sizeof(char));
     sprintf(payload, ACKNOWLEDGE, 18 + (int)strlen(mail->to) + (int)strlen(mail->payload), (int)strlen(mail->to), mail->to,

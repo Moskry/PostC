@@ -2,6 +2,7 @@
 #include "connections.h"
 #include "listing.h"
 #include "locker.h"
+#include "messaging.h"
 #include <asm-generic/errno-base.h>
 #include <pthread.h>
 #include <stdio.h>
@@ -105,6 +106,9 @@ int handle_send(int cfd, char *buffer) {
   free(name_from);
   free(name_to);
   free(payload);
-
-  return new_list_item(new);
+  int status = new_list_item_clone(new);
+  if (status == EXIT_SUCCESS)
+    status = send_to_client(cfd, new, sizeof(Mail), ACKNOWLEDGEMENT);
+  free_mail(new);
+  return status;
 }
