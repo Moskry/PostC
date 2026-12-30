@@ -62,7 +62,19 @@ struct addrinfo hints;
   printf("Sent 00070003all\n");
   read(sfd, received, sizeof(received));
   printf("received: %s\n", received);
+  sleep(1);
 
-  sleep(2);
+  send(sfd, format, strlen(format), MSG_NOSIGNAL);
+  printf("sent: format: %s\n", format);
+  memset(received, 0, sizeof(received));
+  sleep(1);
+
+  // request
+  sprintf(format, "%04d0004from%s", (int)strlen(spot) + 12, spot);
+  send(sfd, format, strlen(format), MSG_NOSIGNAL);
+  printf("request sent: %s\n", format);
+  read(sfd, received, sizeof(received));
+  printf("received: %s\n", received);
+
   exit(EXIT_SUCCESS);
 }
