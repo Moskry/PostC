@@ -9,19 +9,18 @@ int pop_item(Mail **mail, int id) {
   for (; item != NULL; item = item->front) {
     if (item->mail->id == id) {
       *mail = item->mail;
-      if (item->back != NULL) {
-        if (item->front != NULL) {
-          item->back->front = item->front;
-          item->front->back = item->back;
-        } else
-          item->back->front = NULL;
-      } else if (item->front != NULL) {
+
+      if (item->back != NULL)
+        item->back->front = item->front;
+      else
         mailingList = item->front;
-        mailingList->back = NULL;
-      } else
-        mailingList = NULL;
+      if (item->front != NULL)
+        item->front->back = item->back;
+
       free(item);
+
       pthread_mutex_unlock(&lock_global);
+
       return EXIT_SUCCESS;
     }
   }

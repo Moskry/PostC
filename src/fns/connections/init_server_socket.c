@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/socket.h>
 #include <unistd.h>
 
 static void init_subscriber_list(void) {
@@ -32,7 +33,7 @@ int init_server_socket(void) {
 
   int optval = 1;
   for (r = result; r != NULL; r = r->ai_next) {
-    server_fd = socket(r->ai_family, r->ai_socktype, r->ai_protocol);
+    server_fd = socket(r->ai_family, r->ai_socktype | SOCK_NONBLOCK, r->ai_protocol);
     if (server_fd == -1)
       continue; // Try next address
 

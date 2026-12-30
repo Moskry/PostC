@@ -29,8 +29,10 @@ static void *waiter(void *data) {
 
     pthread_mutex_unlock(&assign_lock);
     arg = &fd;
-    pthread_cond_signal(&data_funcs_condition);
-    task_next(arg);
+    if (task_next != NULL && arg != NULL) {
+      pthread_cond_signal(&data_funcs_condition);
+      task_next(arg);
+    }
   }
 
 closing:

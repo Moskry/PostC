@@ -7,7 +7,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <fcntl.h>
 #include <sys/epoll.h>
+#include <unistd.h>
 
 #define MAX_EV 64
 
@@ -22,7 +24,7 @@ int main(int argc, char *argv[]) {
     exit(EXIT_FAILURE);
   }
 
-  ev.events = EPOLLIN | EPOLLONESHOT;
+  ev.events = EPOLLIN | EPOLLET;
 
   if (init_locks() == EXIT_FAILURE) {
     perror("init_locks");
@@ -67,6 +69,11 @@ int main(int argc, char *argv[]) {
           perror("accept");
           status = EXIT_FAILURE;
         }
+        int flags = fcntl(client_fd, F_GETFL, 0);
+        if (flags < 0 || fcntl(client_fd, F_SETFL, flags | O_NONBLOCK) < 0) {
+          close(client_fd);
+          client_fd = -1;
+        }
         char service[NI_MAXSERV];
         int rc = getnameinfo((struct sockaddr *)&client_sockaddr, addrlen, NULL,
                              0, service, sizeof(service), NI_NUMERICSERV);
@@ -79,15 +86,8 @@ int main(int argc, char *argv[]) {
                   (int)strlen(service), service);
           send_to_client(client_fd, format, 8 + (int)strlen(service), STRING);
           subscribe(client_fd, service, &client_sockaddr, addrlen);
-
-          ev.events = EPOLLIN | EPOLLONESHOT;
-          ev.data.fd = server_fd;
-          if (epoll_ctl(epollfd, EPOLL_CTL_MOD, server_fd, &ev) == -1) {
-            perror("epoll_ctl: server_fd");
-            status = EXIT_FAILURE;
-          }
-
-          ev.events = EPOLLIN | EPOLLONESHOT;
+          fprintf(stderr, "subscribed\n");
+          ev.events = EPOLLIN | EPOLLET;
           ev.data.fd = client_fd;
           if (epoll_ctl(epollfd, EPOLL_CTL_ADD, client_fd, &ev) == -1) {
             perror("epoll_ctl: client_fd");
@@ -95,15 +95,13 @@ int main(int argc, char *argv[]) {
           }
         }
       } else {
+
+        static int pass = 1;
+        fprintf(stderr, "pass %d\n", pass++);
+
         push_task((task)receive_from_client);
         push_arg(events[i].data.fd);
         pthread_cond_signal(&data_funcs_condition);
-        ev.events = EPOLLIN | EPOLLONESHOT;
-        ev.data.fd = client_fd;
-        if (epoll_ctl(epollfd, EPOLL_CTL_MOD, client_fd, &ev) == -1) {
-          perror("epoll_ctl: rearm");
-          EXIT_FAILURE;
-        }
       }
     }
   }

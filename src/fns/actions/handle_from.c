@@ -19,14 +19,15 @@ int handle_from(int cfd, char *buffer) {
   }
 
   buffer += 4;
-  char *fromstr = calloc(length + 1, sizeof(char));
-  memcpy(fromstr, buffer, length);
+  // char *fromstr = calloc(length + 1, sizeof(char));
+  // memcpy(fromstr, buffer, length);
+  // fprintf(stderr, "fromstr: %s", fromstr);
 
   Mail **found = NULL;
   int found_count = 0;
   pthread_mutex_lock(&lock_global);
   for (MailingList *item = mailingList; item != NULL; item = item->front) {
-    if (strncmp(item->mail->from, fromstr, length) != 0)
+    if (strncmp(item->mail->from, buffer, length) != 0)
       continue;
     found_count++;
 
@@ -48,8 +49,20 @@ int handle_from(int cfd, char *buffer) {
       pthread_mutex_unlock(&lock_global);
       return EXIT_FAILURE;
     }
+    found = temp;
 
-    int status = pop_item(&found[found_count - 1], item->mail->id);
+    pthread_mutex_unlock(&lock_global);
+    int fid = item->mail->id;
+    item = item->front;
+    int status = pop_item(&found[found_count - 1], fid);
+    pthread_mutex_lock(&lock_global);
+
+    // works
+    fprintf(stderr, "id: %d\n", found[found_count - 1]->id );
+    fprintf(stderr, "from: %s\n", found[found_count - 1]->from);
+    fprintf(stderr, "to: %s\n", found[found_count - 1]->to);
+    fprintf(stderr, "payload: %s\n", found[found_count - 1]->payload);
+
     if (status == EXIT_FAILURE) {
       perror("pop_item @ handle_from");
       for (int i = 0; i < found_count - 1; i++) {
@@ -62,9 +75,12 @@ int handle_from(int cfd, char *buffer) {
       pthread_mutex_unlock(&lock_global);
       return EXIT_FAILURE;
     }
+    if (item == NULL) break;
   }
+  fprintf(stderr, "reached the end of the loop\n");
   pthread_mutex_unlock(&lock_global);
   if (found_count == 0)
+    // SHOULD IMPLEMENT NIL
     return 404;
 
   for (int i = 0; i < found_count; i++) {

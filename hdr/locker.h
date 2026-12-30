@@ -20,4 +20,7 @@ int init_locks(void);
 
 void destroy_locks(void);
 
+/* Tried making a wrapper for inverse global lock. Too complicated for ammount of work */
+// int mutex_wrap_locked(int(*func)(void *), void *params);
+
 #endif

@@ -52,3 +52,14 @@ void destroy_locks(void) {
     pthread_mutex_destroy(&lock_global);
     pthread_cond_destroy(&data_funcs_condition);
 }
+
+/* Tried making a wrapper for inverse global lock. Too complicated for ammount of work */
+
+// int mutex_wrap_locked(int(*func)(void *), void *params) {
+//   pthread_mutex_unlock(&lock_global);
+// 
+//   int result = func(params);
+//   
+//   pthread_mutex_lock(&lock_global);
+//   return result;
+// }
