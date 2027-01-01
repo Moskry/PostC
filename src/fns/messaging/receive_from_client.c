@@ -2,8 +2,6 @@
 #include "connections.h"
 #include "locker.h"
 #include "messaging.h"
-#include <asm-generic/errno-base.h>
-#include <asm-generic/errno.h>
 #include <errno.h>
 #include <pthread.h>
 #include <stdio.h>
@@ -27,7 +25,7 @@ static int dispatch_to_handlers(int cfd, const char *request, char *buffer) {
   return EXIT_FAILURE;
 }
 
-int receive_from_client(int *cfd) {
+int receive_from_client(int *cfd, int epollfd, struct epoll_event *ev) {
   char buffer[MAXMSGLEN] = {0};
   char req[20] = {0};
 
@@ -53,6 +51,7 @@ int receive_from_client(int *cfd) {
   if (strlen(buffer) != 4) {
     fprintf(stderr, "Empty request, terminating...");
     pthread_mutex_unlock(&lock_global);
+    epoll_ctl(epollfd, EPOLL_CTL_ADD, *cfd, ev);
     fprintf(stderr, "unlocks\n");
     return EXIT_FAILURE;
   }
@@ -88,6 +87,8 @@ int receive_from_client(int *cfd) {
   // fprintf(stderr, "buffer: %s\n", buffer_position);
   pthread_mutex_unlock(&lock_global);
   fprintf(stderr, "unlocks\n");
+
+  epoll_ctl(epollfd, EPOLL_CTL_ADD, *cfd, ev);
 
   char lenstr[5] = {0};
   memcpy(lenstr, buffer_position, 4 * sizeof(char));

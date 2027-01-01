@@ -2,6 +2,7 @@
 #define _MSG_PROTOCOLS_H_
 
 #include <stddef.h>
+#include <sys/epoll.h>
 
 #define MAXMSGLEN 4096
 
@@ -18,7 +19,7 @@ typedef enum { STRING, MAIL, ACKNOWLEDGEMENT } MessageType;
 
 int read_from(int cfd, char *buffer, size_t n);
 
-int receive_from_client(int *cfd);
+int receive_from_client(int *cfd, int epollfd, struct epoll_event *ev);
 
 int send_to_client(int cfd, void *data, size_t n, MessageType type);
 

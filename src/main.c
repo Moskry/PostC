@@ -24,7 +24,7 @@ int main(int argc, char *argv[]) {
     exit(EXIT_FAILURE);
   }
 
-  ev.events = EPOLLIN | EPOLLET;
+  ev.events = EPOLLIN;
 
   if (init_locks() == EXIT_FAILURE) {
     perror("init_locks");
@@ -87,7 +87,7 @@ int main(int argc, char *argv[]) {
           send_to_client(client_fd, format, 8 + (int)strlen(service), STRING);
           subscribe(client_fd, service, &client_sockaddr, addrlen);
           fprintf(stderr, "subscribed\n");
-          ev.events = EPOLLIN | EPOLLET;
+          ev.events = EPOLLIN;
           ev.data.fd = client_fd;
           if (epoll_ctl(epollfd, EPOLL_CTL_ADD, client_fd, &ev) == -1) {
             perror("epoll_ctl: client_fd");
@@ -98,6 +98,9 @@ int main(int argc, char *argv[]) {
 
         static int pass = 1;
         fprintf(stderr, "pass %d\n", pass++);
+
+        if(epoll_ctl(epollfd, EPOLL_CTL_DEL, events[i].data.fd, &ev) == -1)
+          perror("epoll_ctl: DEL");
 
         push_task((task)receive_from_client);
         push_arg(events[i].data.fd);
