@@ -2,12 +2,12 @@
 #include "locker.h"
 #include "messaging.h"
 #include "threading.h"
+#include <fcntl.h>
 #include <netdb.h>
 #include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <fcntl.h>
 #include <sys/epoll.h>
 #include <unistd.h>
 
@@ -99,11 +99,14 @@ int main(int argc, char *argv[]) {
         static int pass = 1;
         fprintf(stderr, "pass %d\n", pass++);
 
-        if(epoll_ctl(epollfd, EPOLL_CTL_DEL, events[i].data.fd, &ev) == -1)
+        fprintf(stderr, "cfd: %d\n", events[i].data.fd);
+        fprintf(stderr, "server_fd: %d\n", server_fd);
+
+        if (epoll_ctl(epollfd, EPOLL_CTL_DEL, events[i].data.fd, &ev) == -1)
           perror("epoll_ctl: DEL");
 
         push_task((task)receive_from_client);
-        push_arg(events[i].data.fd);
+        push_arg((ArgData){.cfd = events[i].data.fd, .epollfd = epollfd, .ev = ev});
         pthread_cond_signal(&data_funcs_condition);
       }
     }

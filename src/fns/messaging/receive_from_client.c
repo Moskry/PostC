@@ -2,6 +2,7 @@
 #include "connections.h"
 #include "locker.h"
 #include "messaging.h"
+#include "threading.h"
 #include <errno.h>
 #include <pthread.h>
 #include <stdio.h>
@@ -25,14 +26,14 @@ static int dispatch_to_handlers(int cfd, const char *request, char *buffer) {
   return EXIT_FAILURE;
 }
 
-int receive_from_client(int *cfd, int epollfd, struct epoll_event *ev) {
+int receive_from_client(ArgData *data) {
   char buffer[MAXMSGLEN] = {0};
   char req[20] = {0};
 
   pthread_mutex_lock(&lock_global);
 
   fprintf(stderr, "locks\n");
-  int status = read_from(*cfd, buffer, 4);
+  int status = read_from(data->cfd, buffer, 4);
 
   if (status == EXIT_FAILURE) {
     perror("read_from @1 receive_from_client");
@@ -44,14 +45,14 @@ int receive_from_client(int *cfd, int epollfd, struct epoll_event *ev) {
   if (status == 404) {
     pthread_mutex_unlock(&lock_global);
     fprintf(stderr, "Severed connection, unsubscribing...");
-    handle_unsubscribe(*cfd);
+    handle_unsubscribe(data->cfd);
     return EXIT_SUCCESS;
   }
 
   if (strlen(buffer) != 4) {
     fprintf(stderr, "Empty request, terminating...");
     pthread_mutex_unlock(&lock_global);
-    epoll_ctl(epollfd, EPOLL_CTL_ADD, *cfd, ev);
+    epoll_ctl(data->epollfd, EPOLL_CTL_ADD, data->cfd, &data->ev);
     fprintf(stderr, "unlocks\n");
     return EXIT_FAILURE;
   }
@@ -69,15 +70,15 @@ int receive_from_client(int *cfd, int epollfd, struct epoll_event *ev) {
       return EXIT_FAILURE;
     }
     for (; length > MAXMSGLEN; length -= MAXMSGLEN)
-      read_from(*cfd, buffer, MAXMSGLEN);
-    read_from(*cfd, buffer, length);
+      read_from(data->cfd, buffer, MAXMSGLEN);
+    read_from(data->cfd, buffer, length);
     pthread_mutex_unlock(&lock_global);
     fprintf(stderr, "unlocks\n");
     perror("length @2 receive_from_client");
   }
   char *buffer_position = &buffer[4];
   fprintf(stderr, "before reading @2");
-  if (read_from(*cfd, buffer_position, length) != EXIT_SUCCESS) {
+  if (read_from(data->cfd, buffer_position, length) != EXIT_SUCCESS) {
     perror("read_from @2 receive_from_client");
     fprintf(stderr, "errno: %d", errno);
     pthread_mutex_unlock(&lock_global);
@@ -88,7 +89,7 @@ int receive_from_client(int *cfd, int epollfd, struct epoll_event *ev) {
   pthread_mutex_unlock(&lock_global);
   fprintf(stderr, "unlocks\n");
 
-  epoll_ctl(epollfd, EPOLL_CTL_ADD, *cfd, ev);
+  epoll_ctl(data->epollfd, EPOLL_CTL_ADD, data->cfd, &data->ev);
 
   char lenstr[5] = {0};
   memcpy(lenstr, buffer_position, 4 * sizeof(char));
@@ -101,5 +102,5 @@ int receive_from_client(int *cfd, int epollfd, struct epoll_event *ev) {
   fprintf(stderr, "rfc -> bp+l: %s\n", buffer_position + length);
 
   fflush(stderr);
-  return dispatch_to_handlers(*cfd, req, buffer_position + length);
+  return dispatch_to_handlers(data->cfd, req, buffer_position + length);
 }

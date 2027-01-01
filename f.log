@@ -1,0 +1,556 @@
+It reached the end
+subscribed
+It reached the end
+subscribed
+pass 1
+cfd: 5
+server_fd: 4
+pass 2
+cfd: 6
+server_fd: 4
+locks
+length: 30
+before reading @2unlocks
+locks
+length: 30
+before reading @2length of request: 4
+rfc -> bp: send0005520140005hello
+rfc -> bp+l: 0005520140005hello
+unlocks
+length of request: 4
+rfc -> bp: send0005520200005hello
+rfc -> bp+l: 0005520200005hello
+handle_send
+buffer value: 0005520200005hello
+length: 5
+handle_send
+buffer value: 0005520140005hello
+length: 5
+string_duplicate succeeded with value 52020
+buffer: 0005hello
+name_to: 52020
+buffer: hello
+length: 5
+string_duplicate succeeded with value 52014
+buffer: 0005hello
+name_to: 52014
+buffer: hello
+length: 5
+string_duplicate succeeded with value hello
+fd: 5 - cfd: 5
+service: 52014 - from: 52014
+string_duplicate succeeded with value hello
+fd: 5 - cfd: 6
+service: 52014 - from: 52020
+count: 2
+before locks
+locks
+count: 2
+before locks
+before unlocks
+unlocks
+before locks
+locks
+string_duplicate succeeded with value 52014
+name_from: 52014
+before unlocks
+unlocks
+before locks
+locks
+string_duplicate succeeded with value 52020
+name_from: 52020
+before unlocks
+unlocks
+name_from: 52020
+name_to: 52020
+payload: hello
+locks
+before unlocks
+unlocks
+name_from: 52014
+name_to: 52014
+payload: hello
+hellohelloIt reached the end
+It reached the end
+pass 3
+cfd: 6
+server_fd: 4
+pass 4
+cfd: 6
+server_fd: 4
+locks
+length: 7
+before reading @2epoll_ctl: DEL: No such file or directory
+unlocks
+pass 5
+cfd: 6
+length of request: 3
+rfc -> bp: all
+server_fd: 4
+locks
+Empty request, terminating...pass 6
+cfd: 6
+server_fd: 4
+locks
+Empty request, terminating...rfc -> bp+l: 
+locks
+Empty request, terminating...unlocks
+pass 7
+cfd: 6
+server_fd: 4
+unlocks
+locks
+Empty request, terminating...pass 8
+cfd: 6
+server_fd: 4
+Name: 52020
+item address: 0x7fdf780008a0
+Found
+Payload: hello
+From: 52020
+Passed through the queues
+pass 9
+cfd: 6
+server_fd: 4
+locks
+Empty request, terminating...unlocks
+epoll_ctl: DEL: No such file or directory
+pass 10
+cfd: 6
+server_fd: 4
+unlocks
+locks
+Empty request, terminating...unlocks
+pass 11
+cfd: 6
+server_fd: 4
+pass 12
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+unlocks
+locks
+Empty request, terminating...unlocks
+pass 13
+cfd: 6
+server_fd: 4
+pass 14
+cfd: 6
+server_fd: 4
+locks
+Empty request, terminating...unlocks
+epoll_ctl: DEL: No such file or directory
+pass 15
+cfd: 6
+server_fd: 4
+locks
+Empty request, terminating...found messages: 1
+pass 16
+cfd: 6
+server_fd: 4
+unlocks
+pass 17
+payload: 00380012responsefrom0005520200005hello
+locks
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 18
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 19
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 20
+Empty request, terminating...unlocks
+locks
+Empty request, terminating...unlocks
+locks
+It reached the end
+all done
+length: 30
+before reading @2cfd: 6
+locks
+Empty request, terminating...server_fd: 4
+locks
+Empty request, terminating...unlocks
+pass 21
+cfd: 6
+server_fd: 4
+unlocks
+unlocks
+locks
+Empty request, terminating...unlocks
+locks
+Empty request, terminating...pass 22
+cfd: 6
+server_fd: 4
+pass 23
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+unlocks
+pass 24
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 25
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 26
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 27
+cfd: 6
+server_fd: 4
+locks
+epoll_ctl: DEL: No such file or directory
+pass 28
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+length of request: 4
+rfc -> bp: send0005520200005hello
+rfc -> bp+l: 0005520200005hello
+handle_send
+buffer value: 0005520200005hello
+length: 5
+Empty request, terminating...locks
+Empty request, terminating...string_duplicate succeeded with value 52020
+buffer: 0005hello
+name_to: 52020
+buffer: hello
+length: 5
+string_duplicate succeeded with value hello
+fd: 5 - cfd: 6
+service: 52014 - from: 52020
+count: 2
+before locks
+unlocks
+locks
+Empty request, terminating...pass 29
+cfd: 6
+server_fd: 4
+unlocks
+locks
+Empty request, terminating...pass 30
+locks
+before unlocks
+cfd: 6
+server_fd: 4
+pass 31
+cfd: 6
+server_fd: 4
+unlocks
+epoll_ctl: DEL: No such file or directory
+unlocks
+unlocks
+before locks
+pass 32
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 33
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 34
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 35
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 36
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+locks
+Empty request, terminating...pass 37
+cfd: 6
+server_fd: 4
+unlocks
+locks
+Empty request, terminating...unlocks
+locks
+Empty request, terminating...pass 38
+locks
+unlocks
+Empty request, terminating...cfd: 6
+server_fd: 4
+unlocks
+locks
+Empty request, terminating...pass 39
+unlocks
+cfd: 6
+server_fd: 4
+locks
+string_duplicate succeeded with value 52020
+name_from: 52020
+pass 40
+cfd: 6
+server_fd: 4
+before unlocks
+epoll_ctl: DEL: No such file or directory
+pass 41
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+unlocks
+name_from: 52020
+name_to: 52020
+payload: hello
+locks
+Empty request, terminating...pass 42
+cfd: 6
+server_fd: 4
+pass 43
+unlocks
+locks
+Empty request, terminating...cfd: 6
+server_fd: 4
+unlocks
+locks
+Empty request, terminating...unlocks
+locks
+Empty request, terminating...unlocks
+pass 44
+cfd: 6
+server_fd: 4
+pass 45
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 46
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 47
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 48
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 49
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+locks
+Empty request, terminating...pass 50
+locks
+unlocks
+Empty request, terminating...cfd: 6
+server_fd: 4
+unlocks
+hellopass 51
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 52
+cfd: 6
+server_fd: 4
+locks
+epoll_ctl: DEL: No such file or directory
+pass 53
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 54
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 55
+cfd: 6
+It reached the end
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 56
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 57
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 58
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 59
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 60
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 61
+cfd: 6
+Empty request, terminating...server_fd: 4
+unlocks
+locks
+pass 62
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 63
+cfd: 6
+length: 21
+before reading @2server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 64
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 65
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 66
+cfd: 6
+server_fd: 4
+unlocks
+epoll_ctl: DEL: No such file or directory
+locks
+Empty request, terminating...unlocks
+locks
+Empty request, terminating...unlocks
+locks
+Empty request, terminating...unlocks
+locks
+Empty request, terminating...unlocks
+locks
+pass 67
+cfd: 6
+server_fd: 4
+Empty request, terminating...length of request: 4
+rfc -> bp: from000552020
+rfc -> bp+l: 000552020
+unlocks
+pass 68
+cfd: 6
+server_fd: 4
+pass 69
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 70
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 71
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 72
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 73
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 74
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+locks
+Empty request, terminating...pass 75
+cfd: 6
+locks
+Empty request, terminating...unlocks
+locks
+server_fd: 4
+unlocks
+Empty request, terminating...pass 76
+cfd: 6
+server_fd: 4
+unlocks
+id: 0
+from: 52014
+pass 77
+cfd: 6
+server_fd: 4
+to: 52014
+payload: hello
+epoll_ctl: DEL: No such file or directory
+pass 78
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 79
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+reached the end of the loop
+pass 80
+cfd: 6
+server_fd: 4
+payload: 00380012responsefrom0005520140005hello
+epoll_ctl: DEL: No such file or directory
+pass 81
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+pass 82
+cfd: 6
+server_fd: 4
+locks
+It reached the end
+epoll_ctl: DEL: No such file or directory
+pass 83
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: No such file or directory
+Empty request, terminating...pass 84
+locks
+Empty request, terminating...unlocks
+locks
+Empty request, terminating...unlocks
+unlocks
+cfd: 6
+server_fd: 4
+locks
+Empty request, terminating...unlocks
+locks
+pass 85
+cfd: 6
+server_fd: 4
+Empty request, terminating...pass 86
+locks
+unlocks
+Empty request, terminating...cfd: 6
+server_fd: 4
+unlocks
+locks
+Empty request, terminating...pass 87
+cfd: 6
+unlocks
+locks
+server_fd: 4
+locks
+pass 88
+locks
+Severed connection, unsubscribing...locks
+Severed connection, unsubscribing...cfd: 6
+server_fd: 4
+epoll_ctl: DEL: Bad file descriptor
+Severed connection, unsubscribing...pass 89
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: Bad file descriptor
+read_from @1 receive_from_client: Bad file descriptor
+unlocks
+locks
+pass 90
+cfd: 6
+server_fd: 4
+epoll_ctl: DEL: Bad file descriptor
+read_from @1 receive_from_client: Bad file descriptor

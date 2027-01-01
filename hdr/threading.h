@@ -3,6 +3,13 @@
 
 #include <pthread.h>
 #include <stdatomic.h>
+#include <sys/epoll.h>
+
+typedef struct {
+  int cfd;
+  int epollfd;
+  struct epoll_event ev;
+} ArgData;
 
 #define WAITING_MAX 128
 
@@ -14,7 +21,7 @@ extern pthread_t *thread_descriptors;
 /* Array of waiting tasks */
 extern task tasks[WAITING_MAX];
 /* Array of task arguments */
-extern int arguments[WAITING_MAX];
+extern ArgData arguments[WAITING_MAX];
 
 /* Current number of waiting tasks */
 extern atomic_uint waiting_tasks_count;
@@ -28,8 +35,8 @@ int thread_pool_init(int num);
 void thread_pool_closing(void);
 
 task pop_task(void);
-int pop_arg(void);
+ArgData pop_arg(void);
 
 int push_task(task t);
-int push_arg(int fd);
+int push_arg(ArgData arg);
 #endif

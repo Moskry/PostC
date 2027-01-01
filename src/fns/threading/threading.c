@@ -11,7 +11,7 @@ atomic_bool closing_condition;
 static void *waiter(void *data) {
   task task_next;
   void *arg;
-  int fd;
+  ArgData arg_data;
   for (;;) {
     pthread_mutex_lock(&assign_lock);
     while (atomic_load(&waiting_tasks_count) == 0 &&
@@ -24,11 +24,11 @@ static void *waiter(void *data) {
 
     if (atomic_load(&waiting_tasks_count) > 0) {
       task_next = pop_task();
-      fd = pop_arg();
+      arg_data = pop_arg();
     }
 
     pthread_mutex_unlock(&assign_lock);
-    arg = &fd;
+    arg = &arg_data;
     if (task_next != NULL && arg != NULL) {
       pthread_cond_signal(&data_funcs_condition);
       task_next(arg);

@@ -20,14 +20,14 @@ task pop_task(void) {
   return popped;
 }
 
-int pop_arg(void) {
+ArgData pop_arg(void) {
   int args_count = atomic_load(&waiting_args_count);
   if (args_count == 0) {
     perror("Args array already empty");
-    return 0;
+    return (ArgData){0};
   }
   pthread_mutex_lock(&data_funcs_lock);
-  int popped = arguments[0];
+  ArgData popped = arguments[0];
   for (int i = 1; i < args_count; i++) {
     arguments[i - 1] = arguments[i];
   }

@@ -1,6 +1,7 @@
 #ifndef _MSG_PROTOCOLS_H_
 #define _MSG_PROTOCOLS_H_
 
+#include "threading.h"
 #include <stddef.h>
 #include <sys/epoll.h>
 
@@ -19,7 +20,7 @@ typedef enum { STRING, MAIL, ACKNOWLEDGEMENT } MessageType;
 
 int read_from(int cfd, char *buffer, size_t n);
 
-int receive_from_client(int *cfd, int epollfd, struct epoll_event *ev);
+int receive_from_client(ArgData *data);
 
 int send_to_client(int cfd, void *data, size_t n, MessageType type);
 
