@@ -1,3 +1,4 @@
+#include "actions.h"
 #include "connections.h"
 #include "locker.h"
 #include "messaging.h"
@@ -61,7 +62,7 @@ int main(int argc, char *argv[]) {
     }
 
     for (int i = 0; i < nfds; i++) {
-      if (events[i].data.fd == server_fd) {
+      if (events[i].data.fd == server_fd) { // ON SFD
         addrlen = sizeof(struct sockaddr_in6);
         client_fd =
             accept(server_fd, (struct sockaddr *)&client_sockaddr, &addrlen);
@@ -94,7 +95,17 @@ int main(int argc, char *argv[]) {
             status = EXIT_FAILURE;
           }
         }
-      } else {
+      } else if (events[i].events & EPOLLRDHUP ||
+                 events[i].events & EPOLLHUP) { // CLEANUP
+        fprintf(stderr, "Before cleaning the socket %d\n", events[i].data.fd);
+        if (epoll_ctl(epollfd, EPOLL_CTL_DEL, events[i].data.fd, NULL) == -1)
+          perror("epoll_ctl @ cleanup DEL");
+        while (read_from(events[i].data.fd, NULL, 128) != 404)
+          ;
+        push_task((task)handle_unsubscribe);
+        push_arg((ArgData){.cfd = events[i].data.fd});
+        pthread_cond_signal(&data_funcs_condition);
+      } else { // READY
 
         static int pass = 1;
         fprintf(stderr, "pass %d\n", pass++);
@@ -104,9 +115,9 @@ int main(int argc, char *argv[]) {
 
         if (epoll_ctl(epollfd, EPOLL_CTL_DEL, events[i].data.fd, &ev) == -1)
           perror("epoll_ctl: DEL");
-
         push_task((task)receive_from_client);
-        push_arg((ArgData){.cfd = events[i].data.fd, .epollfd = epollfd, .ev = ev});
+        push_arg(
+            (ArgData){.cfd = events[i].data.fd, .epollfd = epollfd, .ev = ev});
         pthread_cond_signal(&data_funcs_condition);
       }
     }

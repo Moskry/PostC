@@ -45,7 +45,7 @@ int receive_from_client(ArgData *data) {
   if (status == 404) {
     pthread_mutex_unlock(&lock_global);
     fprintf(stderr, "Severed connection, unsubscribing...");
-    handle_unsubscribe(data->cfd);
+    handle_unsubscribe(data);
     return EXIT_SUCCESS;
   }
 
